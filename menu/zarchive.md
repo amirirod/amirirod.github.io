@@ -69,7 +69,9 @@ window_title: "Search"
       <li style="font-weight: bold; font-family: Palatino; margin-top: 10px; margin-bottom: 5px;">{{ current_month }}</li>
     {% endif %}
     <li style="padding-left: 15px;">
+    <div class="shrink-btn" ontouchstart="">
       <a href="{{ post.url }}" class="shrink-btn" ontouchstart="" style="color: #BB0000; letter-spacing: -1px; font-weight: 300; text-decoration: underline white !important">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
+      </div>
     </li>
   {% endfor %}
 </ul>
