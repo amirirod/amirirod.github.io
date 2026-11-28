@@ -102,8 +102,8 @@ window_text: "This text loads directly inside the window overlay."
       <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; display: inline-block; width: 85%; padding: 5px; text-align: left; border-right: 1px solid grey !important">
       <span class="empty-msg">None selected</span>
       </div>
-      <div class="X-butt" style="box-sizing: border-box; display: inline-block; width: 15%">
-        <button id="clear-button" style="width: 25px; height: 25px; border: none;" ontouchstart="" class="shrink-btn">
+      <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; width: 15%; background: red">
+        <button id="clear-button" style="width: 25px; height: 25px; border: none; background: blue" >
           X
         </button>
       </div>
