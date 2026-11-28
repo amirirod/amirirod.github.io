@@ -95,7 +95,7 @@ window_text: "This text loads directly inside the window overlay."
       <span class="empty-msg">None selected</span>
       </div>
       <div class="X" style="display: inline-block; width: 8%">
-        <button style="width: 100%; height: 100%">
+        <button id="clear-button" style="width: 100%; height: 100%">
           <span style="color: grey; font-size: 1.6rem"></span>
         </button>
       </div>
@@ -230,7 +230,14 @@ window_text: "This text loads directly inside the window overlay."
       filterPosts();
     }
   }
-
+  // the clear
+      const clearbutt = document.getElementbyId('clear-button')
+      clearbutt.addEventListener('click', () => {
+        selectedMarks.set("","")
+        updateSelectedList();
+        filterPosts();
+      }
+                              
   // 2. Handle button clicks
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
