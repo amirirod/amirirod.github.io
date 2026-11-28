@@ -59,7 +59,7 @@ window_title: "Search"
     {% endfor %}
   </ul>
   -->
-  <ul id="{{ tag[0] | slugify }}" style="display: none; font-size: 0.9rem; font-weight: 300; font-family: Palatino; list-style-type: none; padding-left: 0; color: #BB0000; letter-spacing: -1px">
+  <ul id="{{ tag[0] | slugify }}" style="display: none; font-size: 0.9rem; font-weight: 300; font-family: Palatino; list-style-type: none; padding-left: 0; color: white !important; letter-spacing: -1px">
   {% assign current_month = "" %}
   
   {% for post in tag[1] %}
@@ -69,7 +69,7 @@ window_title: "Search"
       <li style="font-weight: bold; margin-top: 10px; margin-bottom: 5px;">{{ current_month }}</li>
     {% endif %}
     <li style="padding-left: 15px;">
-      <a href="{{ post.url }}" style="color: white !important; letter-spacing: -1px; font-weight: 300; text-decoration: underline #BB0000 !important;">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
+      <a href="{{ post.url }}" style="color: #BB000000 !important; letter-spacing: -1px; font-weight: 300; text-decoration: underline white !important;">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
     </li>
   {% endfor %}
 </ul>
