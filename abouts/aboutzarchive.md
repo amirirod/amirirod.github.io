@@ -46,7 +46,8 @@ window_text: "This text loads directly inside the window overlay."
     .doors {
       background: #808C93 !important;
       text-color: #000001 !important;
-      border-color: #ED6E69 !important;
+      border-color: 2px solid #ED6E69 !important;
+      border-radius: 5px;
       font-weight: bold;
       }
   </style>
