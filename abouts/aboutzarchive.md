@@ -240,7 +240,6 @@ window_text: "This text loads directly inside the window overlay."
       filterPosts();
     });
   });
-});
       function updateSelectedList() {
         selectedList.innerHTML = "";
 
@@ -296,26 +295,5 @@ window_text: "This text loads directly inside the window overlay."
           noMatchesMsg.style.display = totalVisiblePosts === 0 ? "" : "none";
         }
       }
-    });
-    window.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const passed = urlParams.get('mark');
-    // 1. Only run if 'mark' actually exists in the URL
-    if (passed) {
-    // 2. Find the matching button in the DOM (adjust selector to match your HTML)
-    const bork = document.querySelector(`[data-mark="${passed}"]`);
-
-    if (bork) {
-      // 3. Get textContent from the button element, not the URL string
-      const label = bork.textContent.trim(); 
-      
-      selectedMarks.set(passed, label);
-      const check = document.getElementById(".mark-toggle");
-      check.classList.add("doors");
-      
-      updateSelectedList();
-      filterPosts();
-    }
-    }
     });
     </script>
