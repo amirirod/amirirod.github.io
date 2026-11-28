@@ -350,29 +350,34 @@ window_text: "This text loads directly inside the window overlay."
           const label = targetButton.textContent.trim();
           
           selectedMarks.set(passed, label);
-          targetButton.classList.add("doors");
+          targetButton.classList.add("doors"); // Fixed variable name here
           
           updateSelectedList();
           filterPosts();
         }
       }
+
+      // --- Butt Button Click Handler ---
       const test = document.getElementById("test");
-      test.addEventListener("click", () => {
-           const urlParams = new URLSearchParams(window.location.search);
-      const passed = urlParams.get('mark');
+      if (test) {
+        test.addEventListener("click", () => {
+          const currentParams = new URLSearchParams(window.location.search);
+          const markParam = currentParams.get('mark');
 
-      if (passed) {
-        const targetButton = document.querySelector(`[data-mark="${passed}"]`);
+          if (markParam) {
+            const targetButton = document.querySelector(`[data-mark="${markParam}"]`);
 
-        if (targetButton) {
-          const label = targetButton.textContent.trim();
-          
-          selectedMarks.set(passed, label);
-          targetButton.classList.add("doors");
-          
-          updateSelectedList();
-          filterPosts();
-        }
+            if (targetButton && !selectedMarks.has(markParam)) {
+              const label = targetButton.textContent.trim();
+              
+              selectedMarks.set(markParam, label);
+              targetButton.classList.add("doors");
+              
+              updateSelectedList();
+              filterPosts();
+            }
+          }
+        });
       }
-    });
-  </script>
+    }); // <-- Properly closed the DOMContentLoaded listener here
+</script>
