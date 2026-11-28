@@ -40,7 +40,7 @@ layout: window
     <span style="color: grey !important; font-style: italic; font-weight: 100; margin: 0px; padding: 0px; box-sizing: border-box;">
     {% endunless %}
     {%- for mark in page.mark -%}
-    <div class="shrink-btn" ontouchstart="" style="display: inline-block; color: grey !important; text-decoration: underline #00000000" on-click=goToPage("https://amirirod.github.io/menu/zarchive.html")>#{{ mark }}{% unless forloop.last %},  {% endunless %}</div>
+    <div class="shrink-btn" ontouchstart="" style="display: inline-block; color: grey !important; text-decoration: underline #00000000" onclick="goToPage("https://amirirod.github.io/menu/zarchive.html")">#{{ mark }}{% unless forloop.last %},  {% endunless %}</div>
     {%- endfor -%}
     </span>
 <script>
