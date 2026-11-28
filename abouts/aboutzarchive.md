@@ -291,10 +291,7 @@ window_text: "This text loads directly inside the window overlay."
           let currentMarks = getSavedMarks();
           
           // Toggle or add the mark from the URL
-          if (currentMarks.has(passed)) {
-            currentMarks.delete(passed);
-          } else {
-            currentMarks.set(passed, label);
+         currentMarks.set(passed, label);
           }
           saveMarks(currentMarks);
 
@@ -392,15 +389,8 @@ window_text: "This text loads directly inside the window overlay."
       if (test) {
         test.addEventListener("click", () => {
           selectedMarks = getSavedMarks();
-          
-          buttons.forEach((button) => {
-            const slug = button.dataset.mark;
-            if (selectedMarks.has(slug)) {
-              button.classList.add("doors");
-            } else {
-              button.classList.remove("doors");
-            }
-          });
+          localStorage.setItem("selectedMarks", slug);
+        saveMarks(selectedMarks);
 
           updateSelectedList();
           filterPosts();
