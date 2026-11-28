@@ -47,9 +47,9 @@ window_text: "This text loads directly inside the window overlay."
       background: #808C93 !important;
       text-color: #000001 !important;
       border-color: 2px solid #ED6E69 !important;
-      border-radius: 5px;
+      border-radius: 8px;
       font-weight: bold;
-      transition: border-color 0.3s ease, border-radius 0.3s ease, font-weight 0.3s ease;
+      transition: border-radius 0.4s ease, font-weight 0.4s ease;
       }
   </style>
 </head>
