@@ -152,7 +152,7 @@ window_text: "This text loads directly inside the window overlay."
   </div>
 
   <p id="no-matches-msg" style="display: none;">No posts match the selected marks.</p>
-<!--
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const buttons = document.querySelectorAll(".mark-toggle");
@@ -235,7 +235,8 @@ window_text: "This text loads directly inside the window overlay."
           noMatchesMsg.style.display = totalVisiblePosts === 0 ? "" : "none";
         }
       }
-    }); window.addEventListener('DOMContentLoaded', () => {
+    });
+    window.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const passed = urlParams.get('mark');
     // 1. Only run if 'mark' actually exists in the URL
@@ -248,7 +249,8 @@ window_text: "This text loads directly inside the window overlay."
       const label = bork.textContent.trim(); 
       
       selectedMarks.set(passed, label);
-      button.classList.add("doors");
+      const check = document.getElementById(".mark-toggle");
+      check.classList.add("doors");
       
       updateSelectedList();
       filterPosts();
@@ -256,149 +258,3 @@ window_text: "This text loads directly inside the window overlay."
     }
     });
     </script>
--->
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const buttons = document.querySelectorAll(".mark-toggle");
-      const selectedList = document.getElementById("selected-marks-list");
-      const tagGroups = document.querySelectorAll(".tag-group");
-      const noMatchesMsg = document.getElementById("no-matches-msg");
-
-      // Helper function to get saved marks from localStorage as a Map (slug -> label)
-      function getSavedMarks() {
-        try {
-          const stored = localStorage.getItem("selectedMarks");
-          return stored ? new Map(JSON.parse(stored)) : new Map();
-        } catch (e) {
-          return new Map();
-        }
-      }
-
-      // Helper function to save the current Map to localStorage
-      function saveMarks(map) {
-        localStorage.setItem("selectedMarks", JSON.stringify(Array.from(map.entries())));
-      }
-
-      // --- URL Parameter Auto-Selection on Load ---
-      const urlParams = new URLSearchParams(window.location.search);
-      const passed = urlParams.get('mark');
-
-      if (passed) {
-        const targetButton = document.querySelector(`[data-mark="${passed}"]`);
-        if (targetButton) {
-          const label = targetButton.textContent.trim();
-          let currentMarks = getSavedMarks();
-          
-          // Toggle or add the mark from the URL
-         currentMarks.set(passed, label);
-          }
-          saveMarks(currentMarks);
-
-          // Clean up the URL parameter without reloading the page
-          const cleanUrl = window.location.pathname + window.location.hash;
-          window.history.replaceState({}, document.title, cleanUrl);
-        }
-      }
-
-      // Initialize active marks from localStorage
-      let selectedMarks = getSavedMarks();
-
-      // Apply initial UI states based on loaded storage
-      buttons.forEach((button) => {
-        const slug = button.dataset.mark;
-        if (selectedMarks.has(slug)) {
-          button.classList.add("doors");
-        } else {
-          button.classList.remove("doors");
-        }
-
-        // Click handler for toggle buttons
-        button.addEventListener("click", () => {
-          const label = button.textContent.trim();
-
-          if (selectedMarks.has(slug)) {
-            selectedMarks.delete(slug);
-            button.classList.remove("doors");
-          } else {
-            selectedMarks.set(slug, label);
-            button.classList.add("doors");
-          }
-
-          saveMarks(selectedMarks);
-          updateSelectedList();
-          filterPosts();
-        });
-      });
-
-      function updateSelectedList() {
-        selectedList.innerHTML = "";
-
-        if (selectedMarks.size === 0) {
-          selectedList.innerHTML = '<span class="empty-msg">All</span>';
-          return;
-        }
-
-        const labels = Array.from(selectedMarks.values());
-
-        labels.forEach((label, index) => {
-          if (index > 0) {
-            const separator = document.createElement("span");
-            separator.textContent = " ";
-            selectedList.appendChild(separator);
-          }
-
-          const span = document.createElement("span");
-          span.textContent = label;
-          selectedList.appendChild(span);
-        });
-      }
-
-      function filterPosts() {
-        const activeSlugs = Array.from(selectedMarks.keys());
-        let totalVisiblePosts = 0;
-
-        tagGroups.forEach((group) => {
-          const entries = group.querySelectorAll(".post-entry");
-          let visibleInGroup = 0;
-
-          entries.forEach((entry) => {
-            const postMarks = entry.dataset.marks ? entry.dataset.marks.split(",") : [];
-
-            const isMatch =
-              activeSlugs.length === 0 ||
-              activeSlugs.every((slug) => postMarks.includes(slug));
-
-            entry.style.display = isMatch ? "" : "none";
-            if (isMatch) {
-              visibleInGroup += 1;
-            }
-          });
-
-          group.style.display = visibleInGroup > 0 ? "" : "none";
-          totalVisiblePosts += visibleInGroup;
-        });
-
-        if (noMatchesMsg) {
-          noMatchesMsg.style.display = totalVisiblePosts === 0 ? "" : "none";
-        }
-      }
-
-      // --- Butt Button Click Handler (Resyncs/Pulls from storage) ---
-      const test = document.getElementById("test");
-      if (test) {
-        test.addEventListener("click", () => {
-          selectedMarks = getSavedMarks();
-          localStorage.setItem("selectedMarks", slug);
-        saveMarks(selectedMarks);
-
-          updateSelectedList();
-          filterPosts();
-        });
-      }
-
-      // Run initial render on page load
-      updateSelectedList();
-      filterPosts();
-    });
-</script>
