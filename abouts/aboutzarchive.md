@@ -236,4 +236,25 @@ window_text: "This text loads directly inside the window overlay."
         }
       }
     });
+window.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const passed = urlParams.get('mark');
+
+  // 1. Only run if 'mark' actually exists in the URL
+  if (passed) {
+    // 2. Find the matching button in the DOM (adjust selector to match your HTML)
+    const bork = document.querySelector(`[data-mark="${passed}"]`);
+
+    if (button) {
+      // 3. Get textContent from the button element, not the URL string
+      const label = bork.textContent.trim(); 
+      
+      selectedMarks.set(passed, label);
+      button.classList.add("doors");
+      
+      updateSelectedList();
+      filterPosts();
+    }
+  }
+});
   </script>
