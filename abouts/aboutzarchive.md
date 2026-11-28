@@ -103,7 +103,7 @@ window_text: "This text loads directly inside the window overlay."
       <span class="empty-msg">None selected</span>
       </div>
       <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; padding: 5px; width: 6%; background: transparent">
-        <button id="clear-button" style="width: 100%; height: 100%; border: none; background: transparent" >
+        <button id="clear-button" style="width: 100%; height: 100%; border: none; background: transparent; font-size: 1.5rem" >
           X
         </button>
       </div>
