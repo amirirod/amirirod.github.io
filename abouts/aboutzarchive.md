@@ -245,7 +245,7 @@ window.addEventListener('DOMContentLoaded', () => {
     // 2. Find the matching button in the DOM (adjust selector to match your HTML)
     const bork = document.querySelector(`[data-mark="${passed}"]`);
 
-    if (button) {
+    if (bork) {
       // 3. Get textContent from the button element, not the URL string
       const label = bork.textContent.trim(); 
       
