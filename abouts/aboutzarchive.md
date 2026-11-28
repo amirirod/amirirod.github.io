@@ -60,7 +60,7 @@ window_text: "This text loads directly inside the window overlay."
       align-items: center;/* Centers vertically */ 
       }
     .X-butt {
-      border: 1px solid black;
+      border: none;
       background-color: black;
       align-items: center;    
   justify-content: center;
