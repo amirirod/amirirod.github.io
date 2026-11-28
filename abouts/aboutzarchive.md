@@ -59,8 +59,10 @@ window_text: "This text loads directly inside the window overlay."
       border-radius: 8px;
       }
     .X-butt {
-      border: none;
+      border: 1px solid black;
       background-color: black;
+      align-items: center;    
+  justify-content: center; 
       }
   </style>
 </head>
