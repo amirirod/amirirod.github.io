@@ -66,7 +66,7 @@ window_text: "This text loads directly inside the window overlay."
          <!-- 2. Render the selectable toggle buttons -->
   <div id="mark-buttons" class="scroll-grid">
     {% for mark in unique_marks %}
-      <button type="button" class="mark-toggle" style="scroll-snap-align: start" data-mark="{{ mark | slugify }}">
+      <button type="button" ontouchstart="" class="shrink-btn mark-toggle" style="scroll-snap-align: start" data-mark="{{ mark | slugify }}">
         {{ mark }}
       </button>
     {% endfor %}
