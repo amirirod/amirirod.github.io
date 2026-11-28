@@ -45,8 +45,6 @@ window_text: "This text loads directly inside the window overlay."
       }
   </style>
 </head>
-
-  <!-- 1. Gather unique marks using Liquid -->
   {% assign all_marks = "" | split: "" %}
   {% for post in site.posts %}
     {% if post.mark %}
