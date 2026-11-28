@@ -95,6 +95,9 @@ window_text: "This text loads directly inside the window overlay."
       <span class="empty-msg">None selected</span>
       </div>
       <div class="X" style="display: inline-block; width: 20%">
+        <button style="width: 100%; height: 100%">
+          X
+        </button>
       </div>
     </div>
   </div>
