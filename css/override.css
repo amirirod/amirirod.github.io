@@ -273,10 +273,6 @@ hr {
   justify-content: space-between;/* Adds uniform space between child divs */
 }
 .shrink-btn {
-  background-color: none;
-  color: white;
-  border: none;
-  border-radius: 6px;
   cursor: pointer;
   /* Smoothly transition back to normal scale */
   transition: transform 0.1s ease; 
