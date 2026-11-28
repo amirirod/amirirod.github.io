@@ -64,9 +64,16 @@ document.addEventListener("DOMContentLoaded", function () {
   applyEmbedPreference(savedPlatform);
 });
 
-  function goToPage(url) {
+  function goToPage(url, mark) {
+  if (mark) {
+    // Appends ?mark=yourMark to the URL
+    const targetUrl = new URL(url);
+    targetUrl.searchParams.set('mark', mark);
+    window.location.href = targetUrl.toString();
+  } else {
     window.location.href = url;
   }
+}
 </script>
     {% include navlinks.html %}
   </div>
