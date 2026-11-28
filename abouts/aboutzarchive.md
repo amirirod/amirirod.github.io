@@ -57,7 +57,7 @@ window_text: "This text loads directly inside the window overlay."
       background: rgb(207, 122, 114) !important;
       border: 1px solid #CF7A72 !important;
       border-radius: 8px;
-      align-items: center;      /* Centers vertically */ 
+      align-items: center;/* Centers vertically */ 
       }
     .X-butt {
       border: 1px solid black;
@@ -98,11 +98,11 @@ window_text: "This text loads directly inside the window overlay."
         <!-- 3. Display the list of currently selected marks -->
   <div style="border: 2px dotted #DD756E !important; padding: 5px; border-radius: 10px; background-image: url('/imgs/Back.png');">
     <div style="display: flex; width: 100%">
-      <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; display: inline-block; width: 85%; text-align: left; border-right: 1px solid grey !important">
+      <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; display: inline-block; width: 85%; padding: 5px; text-align: left; border-right: 1px solid grey !important">
       <span class="empty-msg">None selected</span>
       </div>
       <div class="X-butt" style="box-sizing: border-box; display: inline-block; width: 15%">
-        <button id="clear-button" style="width: 25px; height: 25px">
+        <button id="clear-button" style="width: 25px; height: 25px; border: none; ">
           <span style="color: grey;">X</span>
         </button>
       </div>
