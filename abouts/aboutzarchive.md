@@ -367,7 +367,7 @@ window_text: "This text loads directly inside the window overlay."
           if (markParam) {
             const targetButton = document.querySelector(`[data-mark="${markParam}"]`);
 
-            if (targetButton && !selectedMarks.has(markParam)) {
+            if (targetButton) {
               const label = targetButton.textContent.trim();
               
               selectedMarks.set(markParam, label);
