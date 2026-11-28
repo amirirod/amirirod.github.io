@@ -74,7 +74,6 @@ window_text: "This text loads directly inside the window overlay."
     <p style="text-align: center; font-family: Palatino;">
     <div style="text-align: center; font-family: Palatino;">
          <!-- 2. Render the selectable toggle buttons -->
-      <button id="test"> butt </button>
   <div id="mark-buttons" class="scroll-grid">
     {% for mark in unique_marks %}
       <button type="button" ontouchstart="" class="shrink-btn mark-toggle" style="scroll-snap-align: start" data-mark="{{ mark | slugify }}">
