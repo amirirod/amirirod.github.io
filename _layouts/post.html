@@ -43,7 +43,7 @@ layout: window
     <div class="shrink-btn" 
       ontouchstart="" 
       style="display: inline-block; color: grey !important; text-decoration: underline #00000000" 
-      onclick="goToPage('https://amirirod.github.io/menu/zarchive.html?open=true', '{{ mark | url_encode }}');">#{{ mark }}{% unless forloop.last %},  {% endunless %}</div>
+      onclick="goToPage('https://amirirod.github.io/menu/zarchive.html?open=true', '?{{ mark | url_encode }}');">#{{ mark }}{% unless forloop.last %},  {% endunless %}</div>
     {%- endfor -%}
     </span>
 <script>
