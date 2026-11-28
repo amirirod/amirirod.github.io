@@ -25,6 +25,9 @@ window_text: "This text loads directly inside the window overlay."
       border: 1px dotted grey !important;
       color: #222;
       cursor: pointer;
+      font-family: "Palatino";
+      font-weight: 300;
+      letter-spacing: -1px;
     }
     #mark-buttons .mark-toggle.active {
       color: #ffffff !important;
