@@ -86,6 +86,12 @@ function toggleTagList(tagId) {
     x.style.display = "none";
   }
 }
+    window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('open') === 'true') {
+      openWindow();
+    }
+  });
 </script>
 </html>
 
