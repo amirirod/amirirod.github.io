@@ -28,6 +28,7 @@ window_text: "This text loads directly inside the window overlay."
       font-family: "Palatino";
       font-weight: 300;
       letter-spacing: -1px;
+      transition: border-radius 0.4s ease, background 0.4s ease, border-color 0.4s ease;
     }
     #mark-buttons .mark-toggle.active {
       color: #ffffff !important;
