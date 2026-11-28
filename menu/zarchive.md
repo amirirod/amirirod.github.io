@@ -87,11 +87,20 @@ function toggleTagList(tagId) {
   }
 }
     window.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('open') === 'true') {
-      openWindow();
-    }
-  });
+  // 1. Get the mark from the URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const incomingMark = urlParams.get('mark');
+  // 2. Retrieve your existing list (e.g., from localStorage or a global array)
+  let selectedMarks = JSON.parse(localStorage.getItem('selectedMarks')) || [];
+  // 3. Add the new mark if it exists and isn't already in the list
+  if (incomingMark && !selectedMarks.includes(incomingMark)) {
+    selectedMarks.push(incomingMark);
+    localStorage.setItem('selectedMarks', JSON.stringify(selectedMarks));
+  }
+  // 4. Call whatever function renders your selected marks UI
+  console.log('Current selected marks:', selectedMarks);
+  // renderSelectedMarks(selectedMarks); 
+});
 </script>
 </html>
 
