@@ -96,7 +96,7 @@ window_text: "This text loads directly inside the window overlay."
       </div>
       <div class="X" style="display: inline-block; width: 15%">
         <button id="clear-button" style="width: 100%; height: 100%">
-          <span style="color: grey; font-size: 1.6rem"></span>
+          <span style="color: grey;">X</span>
         </button>
       </div>
     </div>
