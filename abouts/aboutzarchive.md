@@ -4,6 +4,7 @@ title: "Search"
 window_title: "Surprise Alert!"
 window_text: "This text loads directly inside the window overlay."
 ---
+
 <head>
   <meta charset="UTF-8" />
   <style>
