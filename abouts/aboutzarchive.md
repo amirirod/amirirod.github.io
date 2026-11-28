@@ -101,7 +101,7 @@ window_text: "This text loads directly inside the window overlay."
       <span class="empty-msg">None selected</span>
       </div>
       <div class="X-butt" style="box-sizing: border-box; display: inline-block; width: 15%">
-        <button id="clear-button" style="width: 100%; height: 100%">
+        <button id="clear-button" style="width: 25px; height: 25px">
           <span style="color: grey;">X</span>
         </button>
       </div>
