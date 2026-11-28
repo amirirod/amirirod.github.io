@@ -28,7 +28,7 @@ window_text: "This text loads directly inside the window overlay."
     }
     #mark-buttons .mark-toggle.active {
       color: #ffffff !important;
-      border-color: #DD756E !important;
+      border-color: #ED6E69 !important;
     }
     .tag-group {
       margin-top: 1.25rem;
