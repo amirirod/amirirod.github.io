@@ -265,12 +265,59 @@ window_text: "This text loads directly inside the window overlay."
       const tagGroups = document.querySelectorAll(".tag-group");
       const noMatchesMsg = document.getElementById("no-matches-msg");
 
-      // Store active marks: slug -> label
-      const selectedMarks = new Map();
+      // Helper function to get saved marks from localStorage as a Map (slug -> label)
+      function getSavedMarks() {
+        try {
+          const stored = localStorage.getItem("selectedMarks");
+          return stored ? new Map(JSON.parse(stored)) : new Map();
+        } catch (e) {
+          return new Map();
+        }
+      }
 
+      // Helper function to save the current Map to localStorage
+      function saveMarks(map) {
+        localStorage.setItem("selectedMarks", JSON.stringify(Array.from(map.entries())));
+      }
+
+      // --- URL Parameter Auto-Selection on Load ---
+      const urlParams = new URLSearchParams(window.location.search);
+      const passed = urlParams.get('mark');
+
+      if (passed) {
+        const targetButton = document.querySelector(`[data-mark="${passed}"]`);
+        if (targetButton) {
+          const label = targetButton.textContent.trim();
+          let currentMarks = getSavedMarks();
+          
+          // Toggle or add the mark from the URL
+          if (currentMarks.has(passed)) {
+            currentMarks.delete(passed);
+          } else {
+            currentMarks.set(passed, label);
+          }
+          saveMarks(currentMarks);
+
+          // Clean up the URL parameter without reloading the page
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      }
+
+      // Initialize active marks from localStorage
+      let selectedMarks = getSavedMarks();
+
+      // Apply initial UI states based on loaded storage
       buttons.forEach((button) => {
+        const slug = button.dataset.mark;
+        if (selectedMarks.has(slug)) {
+          button.classList.add("doors");
+        } else {
+          button.classList.remove("doors");
+        }
+
+        // Click handler for toggle buttons
         button.addEventListener("click", () => {
-          const slug = button.dataset.mark;
           const label = button.textContent.trim();
 
           if (selectedMarks.has(slug)) {
@@ -281,6 +328,7 @@ window_text: "This text loads directly inside the window overlay."
             button.classList.add("doors");
           }
 
+          saveMarks(selectedMarks);
           updateSelectedList();
           filterPosts();
         });
@@ -339,45 +387,28 @@ window_text: "This text loads directly inside the window overlay."
         }
       }
 
-      // --- URL Parameter Auto-Selection on Load ---
-      const urlParams = new URLSearchParams(window.location.search);
-      const passed = urlParams.get('mark');
-
-      if (passed) {
-        const targetButton = document.querySelector(`[data-mark="${passed}"]`);
-
-        if (targetButton) {
-          const label = targetButton.textContent.trim();
-          
-          selectedMarks.set(passed, label);
-          targetButton.classList.add("doors"); // Fixed variable name here
-          
-          updateSelectedList();
-          filterPosts();
-        }
-      }
-
-      // --- Butt Button Click Handler ---
+      // --- Butt Button Click Handler (Resyncs/Pulls from storage) ---
       const test = document.getElementById("test");
       if (test) {
         test.addEventListener("click", () => {
-          const currentParams = new URLSearchParams(window.location.search);
-          const markParam = currentParams.get('mark');
-
-          if (markParam) {
-            const targetButton = document.querySelector(`[data-mark="${markParam}"]`);
-
-            if (targetButton) {
-              const label = targetButton.textContent.trim();
-              
-              selectedMarks.set(markParam, label);
-              targetButton.classList.add("doors");
-              
-              updateSelectedList();
-              filterPosts();
+          selectedMarks = getSavedMarks();
+          
+          buttons.forEach((button) => {
+            const slug = button.dataset.mark;
+            if (selectedMarks.has(slug)) {
+              button.classList.add("doors");
+            } else {
+              button.classList.remove("doors");
             }
-          }
+          });
+
+          updateSelectedList();
+          filterPosts();
         });
       }
-    }); // <-- Properly closed the DOMContentLoaded listener here
+
+      // Run initial render on page load
+      updateSelectedList();
+      filterPosts();
+    });
 </script>
