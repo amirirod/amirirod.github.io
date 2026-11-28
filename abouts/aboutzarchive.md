@@ -53,6 +53,9 @@ window_text: "This text loads directly inside the window overlay."
       font-weight: bold;
       transition: border-radius 0.4s ease, background 0.4s ease, border-color 0.4s ease;
       }
+    .pillbox > span {
+      border: 1px solid #CF7a72
+      }
   </style>
 </head>
   {% assign all_marks = "" | split: "" %}
@@ -85,9 +88,12 @@ window_text: "This text loads directly inside the window overlay."
       <hr>
         <!-- 3. Display the list of currently selected marks -->
   <div style="border: 2px dotted #DD756E !important; border-radius: 10px; text-align: justify; text-align-last: center; background-image: url('/imgs/Back.png');">
-    <strong>Showing:</strong>
-    <div id="selected-marks-list">
+    <div id="selected-marks-list" style="display: flex; width: 100%">
+      <div class="pillbox" style="display: inline-block; width: 80% >
       <span class="empty-msg">None selected</span>
+      </div>
+      <div class="X" style="display: inline-block; width: 20%">
+      </div>
     </div>
   </div>
     </p>
