@@ -63,7 +63,8 @@ window_text: "This text loads directly inside the window overlay."
       border: 1px solid black;
       background-color: black;
       align-items: center;    
-  justify-content: center; 
+  justify-content: center;
+      text-align-last: center;
       }
   </style>
 </head>
@@ -102,8 +103,8 @@ window_text: "This text loads directly inside the window overlay."
       <span class="empty-msg">None selected</span>
       </div>
       <div class="X-butt" style="box-sizing: border-box; display: inline-block; width: 15%">
-        <button id="clear-button" style="width: 25px; height: 25px; border: none; ">
-          <span style="color: grey;">X</span>
+        <button id="clear-button" style="width: 25px; height: 25px; border: none;" ontouchstart="" class="shrink-btn">
+          X
         </button>
       </div>
     </div>
