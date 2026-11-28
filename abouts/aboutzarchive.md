@@ -151,14 +151,13 @@ window_text: "This text loads directly inside the window overlay."
   </div>
 
   <p id="no-matches-msg" style="display: none;">No posts match the selected marks.</p>
-
+<!--
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const buttons = document.querySelectorAll(".mark-toggle");
       const selectedList = document.getElementById("selected-marks-list");
       const tagGroups = document.querySelectorAll(".tag-group");
       const noMatchesMsg = document.getElementById("no-matches-msg");
-
       // Store active marks: slug -> label
       const selectedMarks = new Map();
 
@@ -235,13 +234,11 @@ window_text: "This text loads directly inside the window overlay."
           noMatchesMsg.style.display = totalVisiblePosts === 0 ? "" : "none";
         }
       }
-    });
-window.addEventListener('DOMContentLoaded', () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const passed = urlParams.get('mark');
-
-  // 1. Only run if 'mark' actually exists in the URL
-  if (passed) {
+    }); window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const passed = urlParams.get('mark');
+    // 1. Only run if 'mark' actually exists in the URL
+    if (passed) {
     // 2. Find the matching button in the DOM (adjust selector to match your HTML)
     const bork = document.querySelector(`[data-mark="${passed}"]`);
 
@@ -255,6 +252,108 @@ window.addEventListener('DOMContentLoaded', () => {
       updateSelectedList();
       filterPosts();
     }
-  }
-});
+    }
+    });
+    </script>
+-->
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".mark-toggle");
+      const selectedList = document.getElementById("selected-marks-list");
+      const tagGroups = document.querySelectorAll(".tag-group");
+      const noMatchesMsg = document.getElementById("no-matches-msg");
+
+      // Store active marks: slug -> label
+      const selectedMarks = new Map();
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const slug = button.dataset.mark;
+          const label = button.textContent.trim();
+
+          if (selectedMarks.has(slug)) {
+            selectedMarks.delete(slug);
+            button.classList.remove("doors");
+          } else {
+            selectedMarks.set(slug, label);
+            button.classList.add("doors");
+          }
+
+          updateSelectedList();
+          filterPosts();
+        });
+      });
+
+      function updateSelectedList() {
+        selectedList.innerHTML = "";
+
+        if (selectedMarks.size === 0) {
+          selectedList.innerHTML = '<span class="empty-msg">All</span>';
+          return;
+        }
+
+        const labels = Array.from(selectedMarks.values());
+
+        labels.forEach((label, index) => {
+          if (index > 0) {
+            const separator = document.createElement("span");
+            separator.textContent = " ";
+            selectedList.appendChild(separator);
+          }
+
+          const span = document.createElement("span");
+          span.textContent = label;
+          selectedList.appendChild(span);
+        });
+      }
+
+      function filterPosts() {
+        const activeSlugs = Array.from(selectedMarks.keys());
+        let totalVisiblePosts = 0;
+
+        tagGroups.forEach((group) => {
+          const entries = group.querySelectorAll(".post-entry");
+          let visibleInGroup = 0;
+
+          entries.forEach((entry) => {
+            const postMarks = entry.dataset.marks ? entry.dataset.marks.split(",") : [];
+
+            const isMatch =
+              activeSlugs.length === 0 ||
+              activeSlugs.every((slug) => postMarks.includes(slug));
+
+            entry.style.display = isMatch ? "" : "none";
+            if (isMatch) {
+              visibleInGroup += 1;
+            }
+          });
+
+          group.style.display = visibleInGroup > 0 ? "" : "none";
+          totalVisiblePosts += visibleInGroup;
+        });
+
+        if (noMatchesMsg) {
+          noMatchesMsg.style.display = totalVisiblePosts === 0 ? "" : "none";
+        }
+      }
+
+      // --- URL Parameter Auto-Selection on Load ---
+      const urlParams = new URLSearchParams(window.location.search);
+      const passed = urlParams.get('mark');
+
+      if (passed) {
+        const targetButton = document.querySelector(`[data-mark="${passed}"]`);
+
+        if (targetButton) {
+          const label = targetButton.textContent.trim();
+          
+          selectedMarks.set(passed, label);
+          targetButton.classList.add("doors");
+          
+          updateSelectedList();
+          filterPosts();
+        }
+      }
+    });
   </script>
