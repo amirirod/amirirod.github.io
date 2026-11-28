@@ -16,7 +16,7 @@ window_text: "This text loads directly inside the window overlay."
   gap: 10px; /* Optional: spacing between grid items */
   overflow-x: auto;                      /* Enables horizontal scrolling */
   overscroll-behavior-inline: contain;   /* Prevents page swipe navigation on touch devices */
-  scroll-snap-type: x mandatory;         /* Snaps cards neatly into place when scrolling */
+  /* scroll-snap-type: x mandatory;         /* Snaps cards neatly into place when scrolling */
   padding-bottom: 12px;                  /* Prevents scrollbar from overlapping card shadows */
 }
     .mark-toggle {
