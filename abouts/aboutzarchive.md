@@ -121,7 +121,7 @@ window_text: "This text loads directly inside the window overlay."
       {% if marked_posts.size > 0 %}
         <section class="tag-group" data-tag="{{ tag_name | slugify }}">
           <h2>{{ tag_name }}</h2>
-          <ul>
+          <ul style="list-style-type: none;">
             {% for post in marked_posts %}
               {% assign post_marks = "" | split: "" %}
               {% assign raw_marks = post.mark | join: "," | split: "," %}
