@@ -99,11 +99,11 @@ window_text: "This text loads directly inside the window overlay."
         <!-- 3. Display the list of currently selected marks -->
   <div style="border: 2px dotted #DD756E !important; padding: 5px; border-radius: 10px; background-image: url('/imgs/Back.png');">
     <div style="display: flex; width: 100%">
-      <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; display: inline-block; width: 85%; padding: 5px; text-align: left; border-right: 1px solid grey !important">
+      <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; display: inline-block; width: 90%; padding: 5px; text-align: left; border-right: 1px solid grey !important">
       <span class="empty-msg">None selected</span>
       </div>
-      <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; width: 15%; background: red">
-        <button id="clear-button" style="width: 25px; height: 25px; border: none; background: blue" >
+      <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; width: 10%; background: red">
+        <button id="clear-button" style="width: 100%; height: 100%; border: none; background: blue" >
           X
         </button>
       </div>
