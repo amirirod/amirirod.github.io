@@ -22,6 +22,7 @@ window_text: "This text loads directly inside the window overlay."
       padding: 6px 12px;
       margin: 4px;
       background: #black !important;
+      border: 1px dotted grey !important;
       color: #222;
       cursor: pointer;
     }
