@@ -73,6 +73,7 @@ window_text: "This text loads directly inside the window overlay."
     <p style="text-align: center; font-family: Palatino;">
     <div style="text-align: center; font-family: Palatino;">
          <!-- 2. Render the selectable toggle buttons -->
+      <button id="test"> butt </button>
   <div id="mark-buttons" class="scroll-grid">
     {% for mark in unique_marks %}
       <button type="button" ontouchstart="" class="shrink-btn mark-toggle" style="scroll-snap-align: start" data-mark="{{ mark | slugify }}">
@@ -340,6 +341,24 @@ window_text: "This text loads directly inside the window overlay."
 
       // --- URL Parameter Auto-Selection on Load ---
       const urlParams = new URLSearchParams(window.location.search);
+      const passed = urlParams.get('mark');
+
+      if (passed) {
+        const targetButton = document.querySelector(`[data-mark="${passed}"]`);
+
+        if (targetButton) {
+          const label = targetButton.textContent.trim();
+          
+          selectedMarks.set(passed, label);
+          targetButton.classList.add("doors");
+          
+          updateSelectedList();
+          filterPosts();
+        }
+      }
+      const test = document.getElementById("test");
+      test.addEventListener("click", () => {
+           const urlParams = new URLSearchParams(window.location.search);
       const passed = urlParams.get('mark');
 
       if (passed) {
