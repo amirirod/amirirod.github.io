@@ -45,9 +45,6 @@ window_text: "This text loads directly inside the window overlay."
       }
   </style>
 </head>
-  <header class="post-header">
-    <h1 class="post-title"></h1>
-  </header>
 
   <!-- 1. Gather unique marks using Liquid -->
   {% assign all_marks = "" | split: "" %}
