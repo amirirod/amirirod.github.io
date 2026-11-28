@@ -257,7 +257,7 @@ window_text: "This text loads directly inside the window overlay."
     </script>
 -->
 
-  <script>
+<script>
     document.addEventListener("DOMContentLoaded", () => {
       const buttons = document.querySelectorAll(".mark-toggle");
       const selectedList = document.getElementById("selected-marks-list");
