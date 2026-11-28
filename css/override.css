@@ -101,7 +101,9 @@ hr {
 .window-content {
   background: white;
   margin: 10vh auto;    /* Reduced top margin so it sits comfortably on small screens */
-  padding: 20px;
+  padding-top: 0px;
+  padding-left: 20px;
+  padding-right: 20px;
   width: 50%;
   position: relative;
 
