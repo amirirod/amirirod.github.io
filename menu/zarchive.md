@@ -11,6 +11,7 @@ window_title: "Search"
   display: inline-block;
 }
 
+
 .dropdown-content {
   display: none;
   position: absolute;
