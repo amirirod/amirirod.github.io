@@ -274,6 +274,7 @@ hr {
 }
 .shrink-btn {
   background: none;
+   border: none;
   cursor: pointer;
   /* Smoothly transition back to normal scale */
   transition: transform 0.1s ease; 
