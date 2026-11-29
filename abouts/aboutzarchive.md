@@ -91,6 +91,11 @@ window_text: "This text loads directly inside the window overlay."
   justify-content: center;
       text-align-last: center;
       }
+    .dax {
+      background: url('/imgs/X1.png');
+      background-size: contain;
+      background-position: center;
+      }
   </style>
 </head>
   {% assign all_marks = "" | split: "" %}
@@ -128,7 +133,7 @@ window_text: "This text loads directly inside the window overlay."
       <span class="empty-msg">None selected</span>
       </div>
       <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; padding: 5px; width: 6%; background: transparent">
-        <button id="clear-button" style="width: 100%; height: 100%; border: none; align-items: center; background: url('/imgs/X1.png'); font-size: 1.5rem; font-family: 'Palatino';" >
+        <button id="clear-button" class="dax" style="width: 100%; height: 100%; border: none; align-items: center; font-size: 1.5rem; font-family: 'Palatino';" >
         </button>
       </div>
     </div>
