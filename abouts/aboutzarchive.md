@@ -133,7 +133,7 @@ background: rgb(256, 256, 256) !important;
   {% endfor %}
   {% assign unique_marks = all_marks | uniq | sort %}
 <div style="border: 2px solid black !important">
-<div class="content-section"  style="position: sticky !important; top: -5px; background: black; z-index: 5">
+<div class="content-section"  style="position: sticky !important; top: -14px; background: black; z-index: 5">
   <div >
     <p style="text-align: center; font-family: Palatino;">
     <div style="text-align: center; font-family: Palatino;">
