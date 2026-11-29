@@ -58,7 +58,7 @@ window_text: "This text loads directly inside the window overlay."
       border: 1px solid #CF7A72 !important;
       border-radius: 8px;
       align-items: center;/* Centers vertically */ 
-      height: 100%;
+      height: 32px;
       display: inline-block
       }
     .X-butt {
