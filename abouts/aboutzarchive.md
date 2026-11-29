@@ -60,9 +60,9 @@ window_text: "This text loads directly inside the window overlay."
   width: 90%
 }
 .pillbox > div {
-  background: url('/imgs/White.png') !important;
+  background-image: linear-gradient(#ffffff, #ffffff) !important;
+  color: #000000 !important;
   background-size: cover;
-  color: rgb(0, 0, 0) !important;
   font-weight: 300;
   font-family: 'Palatino';
   letter-spacing: -1px;
