@@ -100,6 +100,7 @@ window_text: "This text loads directly inside the window overlay."
       }
     @media (max-width: 500px) {
       width: 10%;
+      padding-left: 10px
     }
     .dax {
       background: url('/imgs/X1.png');
