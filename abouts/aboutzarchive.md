@@ -61,7 +61,7 @@ window_text: "This text loads directly inside the window overlay."
 }
 .pillbox > div {
   color: #000000 !important;
-  background-size: cover;
+  background-color: white !important;
   font-weight: 300;
   font-family: 'Palatino';
   letter-spacing: -1px;
@@ -81,10 +81,6 @@ window_text: "This text loads directly inside the window overlay."
     background: rgb(0, 0, 0);
     border-radius: 0px;
   }
-}
-    html[data-darkreader-scheme="dark"] .pillbox > div {
-background: rgb(256, 256, 256) !important;
-  color: #000000 !important;
 }
 /* Add this rule to handle exit transitions */
 .pillbox > div.is-removing {
