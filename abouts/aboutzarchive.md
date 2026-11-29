@@ -53,6 +53,12 @@ window_text: "This text loads directly inside the window overlay."
       font-weight: bold;
       transition: border-radius 0.4s ease, background 0.4s ease, border-color 0.4s ease;
       }
+.pillbox {
+  width: 94%
+}
+@media (max-width: 500px) {
+  width: 92%
+}
 .pillbox > div {
   background: rgb(207, 122, 114);
   border-radius: 8px;
@@ -131,7 +137,7 @@ window_text: "This text loads directly inside the window overlay."
         <!-- 3. Display the list of currently selected marks -->
   <div style="border: 2px dotted #DD756E !important; padding: 1px; border-radius: 10px; background-image: url('/imgs/Back.png');">
     <div style="display: flex; width: 100%">
-      <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; align-items: center; display: inline-block; width: 94%; padding: 5px; text-align: left; border-right: 1px solid grey !important">
+      <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; align-items: center; display: inline-block; padding: 5px; text-align: left; border-right: 1px solid grey !important">
       <span class="empty-msg"></span>
       </div>
       <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; padding: 5px; width: 6%; background: transparent">
