@@ -61,6 +61,8 @@ window_text: "This text loads directly inside the window overlay."
   align-items: center;      /* Now centers vertically */
   justify-content: center;  /* Centers horizontally */
   height: 32px;
+  margin-right: 2px;
+  margin-left: 2px;
 }
     .pillbox > span {
   background: rgb(0, 256, 114) !important;
