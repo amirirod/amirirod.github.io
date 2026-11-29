@@ -60,7 +60,6 @@ window_text: "This text loads directly inside the window overlay."
   width: 90%
 }
 .pillbox > div {
-  background-image: linear-gradient(#ffffff, #ffffff) !important;
   color: #000000 !important;
   background-size: cover;
   font-weight: 300;
@@ -82,6 +81,9 @@ window_text: "This text loads directly inside the window overlay."
     background: rgb(0, 0, 0);
     border-radius: 0px;
   }
+}
+    html[data-darkreader-scheme="dark"] .pillbox > div {
+  background-image: linear-gradient(#ffffff, #ffffff) !important;
 }
 /* Add this rule to handle exit transitions */
 .pillbox > div.is-removing {
