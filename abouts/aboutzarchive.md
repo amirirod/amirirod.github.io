@@ -60,8 +60,8 @@ window_text: "This text loads directly inside the window overlay."
   width: 90%
 }
 .pillbox > div {
-  background: rgb(256, 256, 256) !important;
-  color: black !important;
+  background:  rgb(221, 117, 110) !important;
+  color: rgb(1, 1, 1) !important;
   font-weight: 300;
   font-family: 'Palatino';
   letter-spacing: -1px;
