@@ -53,11 +53,12 @@ window_text: "This text loads directly inside the window overlay."
       font-weight: bold;
       transition: border-radius 0.4s ease, background 0.4s ease, border-color 0.4s ease;
       }
-    .pillbox > span {
+    .pillbox > div {
       background: rgb(207, 122, 114) !important;
       border: 1px solid #CF7A72 !important;
       border-radius: 8px;
       align-items: center;/* Centers vertically */ 
+      height: 100%;
       }
     .X-butt {
       border: none;
@@ -282,14 +283,14 @@ if (clearbutt) {
 
         labels.forEach((label, index) => {
           if (index > 0) {
-            const separator = document.createElement("span");
+            const separator = document.createElement("div");
             separator.textContent = " ";
             selectedList.appendChild(separator);
           }
 
-          const span = document.createElement("span");
-          span.textContent = label;
-          selectedList.appendChild(span);
+          const span = document.createElement("div");
+          div.textContent = label;
+          selectedList.appendChild(div);
         });
       }
       function filterPosts() {
