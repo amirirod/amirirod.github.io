@@ -288,7 +288,7 @@ if (clearbutt) {
         // Convert the Map values to an array to get a proper numeric index
         const labels = Array.from(selectedMarks.values());
 
-       /labels.forEach((label, index) => {
+       labels.forEach((label, index) => {
           if (index > 0) {
             const separator = document.createElement("span");
             separator.textContent = " ";
