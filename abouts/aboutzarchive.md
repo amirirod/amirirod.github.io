@@ -131,7 +131,7 @@ window_text: "This text loads directly inside the window overlay."
   <div style="border: 2px dotted #DD756E !important; padding: 1px; border-radius: 10px; background-image: url('/imgs/Back.png');">
     <div style="display: flex; width: 100%">
       <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; align-items: center; display: inline-block; width: 94%; padding: 5px; text-align: left; border-right: 1px solid grey !important">
-      <span class="empty-msg">None selected</span>
+      <span class="empty-msg"></span>
       </div>
       <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; padding: 5px; width: 6%; background: transparent">
         <button id="clear-button" class="dax" style="width: 100%; height: 100%; border: none; align-items: center; font-size: 1.5rem; font-family: 'Palatino';" >
@@ -334,7 +334,7 @@ function animateOutAndRemove(pill) {
     // Restore empty message if no pills remain
     if (selectedList.querySelectorAll('div[data-slug]').length === 0) {
       if (!selectedList.querySelector('.empty-msg')) {
-        selectedList.innerHTML = '<span class="empty-msg">All</span>';
+        selectedList.innerHTML = '<span class="empty-msg"></span>';
       }
     }
   }, 400); // Matches your 0.4s CSS transition duration
@@ -349,7 +349,7 @@ function updateSelectedList() {
     if (existingPills.length > 0) {
       existingPills.forEach(pill => animateOutAndRemove(pill));
     } else if (!emptyMsg) {
-      selectedList.innerHTML = '<span class="empty-msg">All</span>';
+      selectedList.innerHTML = '<span class="empty-msg"></span>';
     }
     return;
   } else if (emptyMsg) {
