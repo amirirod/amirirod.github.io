@@ -93,6 +93,7 @@ window_text: "This text loads directly inside the window overlay."
       }
     .dax {
       background: url('/imgs/X1.png');
+      clip-path: circle(50% at 50% 50%);
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
