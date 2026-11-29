@@ -72,6 +72,13 @@ window_text: "This text loads directly inside the window overlay."
     border-radius: 0px;
   }
 }
+/* Add this rule to handle exit transitions */
+.pillbox > div.is-removing {
+  opacity: 0;
+  transform: scale(0.01);
+  background: rgb(0, 0, 0);
+  border-radius: 0px;
+}
     .pillbox > span {
   background: rgb(0, 256, 114) !important;
   display: inline-block;     /* Enables vertical alignment while staying inline */
@@ -312,21 +319,43 @@ if (clearbutt) {
         });
       }
       */
-      function updateSelectedList() {
+      // Helper function to handle smooth exit transitions
+function animateOutAndRemove(pill) {
+  pill.classList.add('is-removing'); // Triggers CSS fade/shrink out
+  
+  // Wait for the transition duration (0.4s) to finish before removing from DOM
+  setTimeout(() => {
+    pill.remove();
+    // Restore empty message if no pills remain
+    if (selectedList.querySelectorAll('div[data-slug]').length === 0) {
+      if (!selectedList.querySelector('.empty-msg')) {
+        selectedList.innerHTML = '<span class="empty-msg">All</span>';
+      }
+    }
+  }, 400); // Matches your 0.4s CSS transition duration
+}
+function updateSelectedList() {
   const emptyMsg = selectedList.querySelector(".empty-msg");
 
-  // Handle empty state
+  // Handle empty state if no marks are selected
   if (selectedMarks.size === 0) {
-    selectedList.innerHTML = '<span class="empty-msg">All</span>';
+    // If pills exist, animate them out first
+    const existingPills = selectedList.querySelectorAll('div[data-slug]');
+    if (existingPills.length > 0) {
+      existingPills.forEach(pill => animateOutAndRemove(pill));
+    } else if (!emptyMsg) {
+      selectedList.innerHTML = '<span class="empty-msg">All</span>';
+    }
     return;
   } else if (emptyMsg) {
     emptyMsg.remove();
   }
 
-  // Remove pills that are no longer selected
+  // Remove pills that are no longer selected with an exit transition
   selectedList.querySelectorAll("div[data-slug]").forEach((pill) => {
-    if (!selectedMarks.has(pill.dataset.slug)) {
-      pill.remove();
+    const slug = pill.dataset.slug;
+    if (!selectedMarks.has(slug) && !pill.classList.contains('is-removing')) {
+      animateOutAndRemove(pill);
     }
   });
 
