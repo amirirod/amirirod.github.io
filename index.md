@@ -68,7 +68,7 @@ document.getElementById('date-display').textContent = formattedDate;
       <li>
         <h2 class="shrink-btn" ontouchstart="">
           <a 
-           style="color: #BB0000 !important; letter-spacing: -1px; font-weight: 300; text-decoration: underline white;" href="{{ post.url }}">
+           style="color: #ab0d10 !important; letter-spacing: -1px; font-weight: 300; text-decoration: underline white;" href="{{ post.url }}">
             {{ post.date | date: "%B %d, %Y"}} - {{ post.title }}
           </a>
         </h2>
