@@ -57,7 +57,7 @@ window_text: "This text loads directly inside the window overlay."
   width: 94%
 }
 @media (max-width: 500px) {
-  width: 92%
+  width: 90%
 }
 .pillbox > div {
   background: rgb(207, 122, 114);
@@ -99,7 +99,7 @@ window_text: "This text loads directly inside the window overlay."
       width: 6%;
       }
     @media (max-width: 500px) {
-      width: 8%;
+      width: 10%;
     }
     .dax {
       background: url('/imgs/X1.png');
