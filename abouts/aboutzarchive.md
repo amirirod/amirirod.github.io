@@ -24,7 +24,7 @@ window_text: "This text loads directly inside the window overlay."
       margin: 4px;
       background: #black !important;
       border: 1px dotted grey !important;
-      color: #222;
+      color: rgb(170, 170, 170);
       cursor: pointer;
       font-family: "Palatino";
       font-weight: 300;
