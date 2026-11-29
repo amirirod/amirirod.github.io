@@ -67,6 +67,9 @@ flex: 1;
   translateY: -25%;
 }
 */
+.window-text {
+  border: 2px dotted #Ba0d10 !important
+}
 .window-overlay {
   display: none; /* Change to 'flex' via JS when opening */
   position: fixed;
