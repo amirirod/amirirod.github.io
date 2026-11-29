@@ -3,6 +3,11 @@ hr {
   margin-bottom: 20px;
   background-color: gray;
 }
+.site-footer {
+    border-top: 1px solid #e8e8e8;
+    padding:30px 0;
+  background-color: black;
+}
 .post-content {
     margin-bottom:1px
 }
