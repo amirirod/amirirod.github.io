@@ -286,6 +286,7 @@ if (clearbutt) {
       filterPosts();
     });
   });
+      /*
       function updateSelectedList() {
         selectedList.innerHTML = "";
 
@@ -309,6 +310,35 @@ if (clearbutt) {
           selectedList.appendChild(div);
         });
       }
+      */
+      function updateSelectedList() {
+  const emptyMsg = selectedList.querySelector(".empty-msg");
+
+  // Handle empty state
+  if (selectedMarks.size === 0) {
+    selectedList.innerHTML = '<span class="empty-msg">All</span>';
+    return;
+  } else if (emptyMsg) {
+    emptyMsg.remove();
+  }
+
+  // Remove pills that are no longer selected
+  selectedList.querySelectorAll("div[data-slug]").forEach((pill) => {
+    if (!selectedMarks.has(pill.dataset.slug)) {
+      pill.remove();
+    }
+  });
+
+  // Add only new pills that don't exist in the DOM yet
+  selectedMarks.forEach((label, slug) => {
+    if (!selectedList.querySelector(`div[data-slug="${slug}"]`)) {
+      const div = document.createElement("div");
+      div.dataset.slug = slug;
+      div.textContent = label;
+      selectedList.appendChild(div);
+    }
+  });
+}
       function filterPosts() {
         const activeSlugs = Array.from(selectedMarks.keys());
         let totalVisiblePosts = 0;
