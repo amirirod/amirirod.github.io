@@ -83,7 +83,9 @@ window_text: "This text loads directly inside the window overlay."
   }
 }
     html[data-darkreader-scheme="dark"] .pillbox > div {
-  background-image: linear-gradient(#ffffff, #ffffff) !important;
+background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=") !important;
+  background-repeat: repeat !important;
+  color: #000000 !important;
 }
 /* Add this rule to handle exit transitions */
 .pillbox > div.is-removing {
