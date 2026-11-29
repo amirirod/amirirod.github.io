@@ -96,7 +96,11 @@ window_text: "This text loads directly inside the window overlay."
       align-items: center;    
   justify-content: center;
       text-align-last: center;
+      width: 6%;
       }
+    @media (max-width: 500px) {
+      width: 8%;
+    }
     .dax {
       background: url('/imgs/X1.png');
       clip-path: circle(50% at 50% 50%);
@@ -140,7 +144,7 @@ window_text: "This text loads directly inside the window overlay."
       <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; align-items: center; display: inline-block; padding: 5px; text-align: left; border-right: 1px solid grey !important">
       <span class="empty-msg"></span>
       </div>
-      <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; padding: 5px; width: 6%; background: transparent">
+      <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; padding: 5px; background: transparent">
         <button id="clear-button" class="dax" style="width: 100%; height: 100%; border: none; align-items: center; font-size: 1.5rem; font-family: 'Palatino';" >
         </button>
       </div>
