@@ -63,6 +63,12 @@ window_text: "This text loads directly inside the window overlay."
   height: 32px;
   margin-right: 2px;
   margin-left: 2px;
+  transition: width 0.4s ease, height 0.4s ease, background 0.4s ease;
+  @ starting-style {
+    width: 0px;
+    height: 0px;
+    background: rgb(0, 0, 0) !important;
+    }
 }
     .pillbox > span {
   background: rgb(0, 256, 114) !important;
