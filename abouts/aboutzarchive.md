@@ -86,7 +86,7 @@ window_text: "This text loads directly inside the window overlay."
 }
     .X-butt {
       border: none;
-      background-color: black;
+      background: black;
       align-items: center;    
   justify-content: center;
       text-align-last: center;
@@ -128,8 +128,7 @@ window_text: "This text loads directly inside the window overlay."
       <span class="empty-msg">None selected</span>
       </div>
       <div ontouchstart="" class="shrink-btn X-butt" style="box-sizing: border-box; display: inline-block; padding: 5px; width: 6%; background: transparent">
-        <button id="clear-button" style="width: 100%; height: 100%; border: none; align-items: center; background: transparent; font-size: 1.5rem; font-family: 'Palatino';" >
-          X
+        <button id="clear-button" style="width: 100%; height: 100%; border: none; align-items: center; background: url('/imgs/X1.png'); font-size: 1.5rem; font-family: 'Palatino';" >
         </button>
       </div>
     </div>
