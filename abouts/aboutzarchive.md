@@ -53,14 +53,16 @@ window_text: "This text loads directly inside the window overlay."
       font-weight: bold;
       transition: border-radius 0.4s ease, background 0.4s ease, border-color 0.4s ease;
       }
-    .pillbox > span {
-      background: rgb(207, 122, 114) !important;
-      border: 1px solid #CF7A72 !important;
-      border-radius: 8px;
-      align-items: center;/* Centers vertically */ 
-      height: 32px;
-      display: inline-block
-      }
+.pillbox > span {
+  background: rgb(207, 122, 114) !important;
+  border: 1px solid #CF7A72 !important;
+  border-radius: 8px;
+  display: inline-flex;     /* Enables vertical alignment while staying inline */
+  align-items: center;      /* Now centers vertically */
+  justify-content: center;  /* Centers horizontally */
+  height: 32px;
+  padding: 0 12px;          /* Gives text breathing room on the sides */
+}
     .X-butt {
       border: none;
       background-color: black;
