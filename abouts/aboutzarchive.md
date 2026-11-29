@@ -61,7 +61,6 @@ window_text: "This text loads directly inside the window overlay."
   align-items: center;      /* Now centers vertically */
   justify-content: center;  /* Centers horizontally */
   height: 32px;
-  padding: 0 12px;          /* Gives text breathing room on the sides */
 }
     .X-butt {
       border: none;
