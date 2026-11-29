@@ -64,11 +64,12 @@ window_text: "This text loads directly inside the window overlay."
   margin: 2px;
   opacity: 1;
   transform: scale(1);
-  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+  transition: transform 0.4s ease, opacity 0.4s ease, background 0.4s ease, border-radius: 0.4s ease;
   @starting-style {
     opacity: 0;
     transform: scale(0.01);
     background: rgb(0, 0, 0);
+    border-radius: 0px;
   }
 }
     .pillbox > span {
