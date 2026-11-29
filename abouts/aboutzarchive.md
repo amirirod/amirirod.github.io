@@ -4,7 +4,7 @@ title: "Search"
 window_title: "Surprise Alert!"
 window_text: "This text loads directly inside the window overlay."
 ---
-
+<html lang="en" data-darkreader-mode="filter" data-darkreader-scheme="dark">
 <head>
   <meta charset="UTF-8" />
   <style>
@@ -429,3 +429,4 @@ function updateSelectedList() {
       }
     });
     </script>
+</html>
