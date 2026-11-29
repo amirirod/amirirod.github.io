@@ -95,6 +95,7 @@ window_text: "This text loads directly inside the window overlay."
       background: url('/imgs/X1.png');
       background-size: contain;
       background-position: center;
+      background-repeat: no-repeat;
       }
   </style>
 </head>
