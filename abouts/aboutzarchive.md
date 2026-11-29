@@ -24,7 +24,7 @@ window_text: "This text loads directly inside the window overlay."
       margin: 4px;
       background: #black !important;
       border: 1px dotted grey !important;
-      color: rgb(170, 170, 170);
+      color: rgb(170, 170, 170) !important;
       cursor: pointer;
       font-family: "Palatino";
       font-weight: 300;
@@ -46,7 +46,7 @@ window_text: "This text loads directly inside the window overlay."
       margin: 0.25rem 0;
     }
     .doors {
-      background: rgb(207, 122, 114) !important;
+      background: #CF7A72 !important;
       text-color: #000001 !important;
       border: 1px solid #CF7A72 !important;
       border-radius: 8px;
