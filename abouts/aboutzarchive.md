@@ -64,12 +64,8 @@ window_text: "This text loads directly inside the window overlay."
 }
     .pillbox > span {
   background: rgb(0, 256, 114) !important;
-  border: 0px solid #CF7A72 !important;
-  border-radius: 8px;
-  display: inline-flex;     /* Enables vertical alignment while staying inline */
-  align-items: center;      /* Now centers vertically */
-  justify-content: center;  /* Centers horizontally */
-  height: 32px;
+  display: inline-block;     /* Enables vertical alignment while staying inline */
+  height: 5px;
 }
     .X-butt {
       border: none;
@@ -292,13 +288,13 @@ if (clearbutt) {
         // Convert the Map values to an array to get a proper numeric index
         const labels = Array.from(selectedMarks.values());
 
-       /* labels.forEach((label, index) => {
+       /labels.forEach((label, index) => {
           if (index > 0) {
-            const separator = document.createElement("div");
+            const separator = document.createElement("span");
             separator.textContent = " ";
             selectedList.appendChild(separator);
           }
-        */
+        
           const div = document.createElement("div");
           div.textContent = label;
           selectedList.appendChild(div);
