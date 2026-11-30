@@ -2,8 +2,8 @@
   --defont: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"
 }
 ::selection {
-  background-color: #DD756e; /* Highlight background color */
-  color: #FFFFFF;            /* Highlighted text color */
+  background-color: #DD756e !important; /* Highlight background color */
+  color: #DDDDDD !important;            /* Highlighted text color */
 }
 hr {
   margin-top: 1px;
