@@ -5,7 +5,10 @@
   background-color: #c20019 !important; /* Highlight background color */
   color: #DDDDDD !important;            /* Highlighted text color */
 }
-.hover a:hover {
+.hover-link {
+  color: #C75E55 !important;
+}
+.hover-link a:hover {
   color: #BA0D10 !important;
 }
 hr {
