@@ -29,7 +29,7 @@ window_text: "This text loads directly inside the window overlay."
       font-family: "Palatino";
       font-weight: 300;
       letter-spacing: -1px;
-      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease;
+      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
     }
     #mark-buttons .mark-toggle.active {
       color: #ffffff !important;
@@ -48,9 +48,10 @@ window_text: "This text loads directly inside the window overlay."
     .doors {
       background: rgb(255,255,255) !important;
       color: black !important;
+      border: 1px dotted #8A0D10 !important;
       border-radius: 8px;
       font-weight: bold;
-      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease;
+      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
       }
 .pillbox {
   width: 94%
