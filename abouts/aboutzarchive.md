@@ -144,7 +144,7 @@ window_text: "This text loads directly inside the window overlay."
       </div>
       <hr>
         <!-- 3. Display the list of currently selected marks -->
-  <div style="border: 2px dotted #DD756E !important; padding: 1px; border-radius: 10px; background-image: url('/imgs/Back.png');">
+  <div class="window-text" style="border: 2px dotted #DD756E !important; padding: 1px; border-radius: 10px; background-image: url('/imgs/Back.png');">
     <div style="display: flex; width: 100%">
       <div class="pillbox" id="selected-marks-list" style="box-sizing: border-box; align-items: center; display: inline-block; padding: 5px; text-align: left; border-right: 1px solid grey !important">
       <span class="empty-msg"></span>
