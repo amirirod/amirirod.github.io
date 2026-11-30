@@ -86,6 +86,8 @@ flex: 1;
   z-index: 1000;
   overflow-y: auto; /* Enables scrolling when content exceeds viewport height */
   padding: 2rem 1rem; /* Prevents content from touching screen edges */
+   opacity: 1;
+  transform: scale(1);
   transition: transform 0.4s ease, opacity 0.4s ease, background 0.4s ease;
   @starting-style {
     opacity: 0;
