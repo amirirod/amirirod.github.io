@@ -10,8 +10,6 @@ window_title: "Search"
   position: relative;
   display: inline-block;
 }
-
-
 .dropdown-content {
   display: none;
   position: absolute;
@@ -20,7 +18,6 @@ window_title: "Search"
   box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 1;
 }
-
 /* Links inside the dropdown */
 .dropdown-content a {
   color: black;
@@ -28,22 +25,40 @@ window_title: "Search"
   text-decoration: none;
   display: block;
 }
-
 /* Change color of dropdown links on hover */
 .dropdown-content a:hover {
   background-color: #ddd;
 }
-
 /* SHOW the dropdown menu when hovering over the container */
 .dropdown:hover .dropdown-content {
   display: block;
   }
+  .mark-toggle {
+      padding: 6px 12px;
+      margin: 4px;
+      background: #black !important;
+      border: 1px dotted grey !important;
+      color: rgb(170, 170, 170) !important;
+      cursor: pointer;
+      font-family: "Palatino";
+      font-weight: 300;
+      letter-spacing: -1px;
+      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
+    }
+    .doors {
+      background: rgb(255,255,255) !important;
+      color: black !important;
+      border: 1px dotted #8A0D10 !important;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
+      }
 </style>
 
 {% for tag in site.tags %}
   <!-- Use the tag name to create a unique ID for JavaScript to target -->
   <h3>
-    <button style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}')">
+    <button class="mark-toggle" id="butt" style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}')">
       {{ tag[0] }}
     </button>
   </h3>
@@ -80,8 +95,10 @@ window_title: "Search"
 <script>
 function toggleTagList(tagId) {
   var x = document.getElementById(tagId);
+  const butt = document.getElementById("butt")
   if (x.style.display === "none" || x.style.display === "") {
     x.style.display = "block";
+    butt.classList.add
   } else {
     x.style.display = "none";
   }
