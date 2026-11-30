@@ -36,7 +36,7 @@ window_title: "Search"
   .mark-toggle {
       padding: 6px 12px;
       margin: 4px;
-      background: #black !important;
+      background: black !important;
       border: 1px dotted grey !important;
       color: rgb(170, 170, 170) !important;
       cursor: pointer;
