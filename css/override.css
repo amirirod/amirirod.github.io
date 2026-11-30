@@ -8,7 +8,7 @@
 .hover-link {
   color: #D65650 !important;
 }
-.hover-link a:hover {
+.hover-link:hover {
   color: #BA0D10 !important;
 }
 hr {
