@@ -9,7 +9,7 @@
   color: #D65650 !important;
 }
 .hover-link:hover {
-  color: #BA0D10 !important;
+  color: #BA0D10 !important data-darkreader-inline-color;
 }
 hr {
   margin-top: 1px;
