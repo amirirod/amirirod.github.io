@@ -144,6 +144,11 @@ flex: 1;
     background: rgb(0, 0, 0);
   }
 }
+.window-content .closing {
+  opacity: 0;
+  transform: scale(0.01);
+  background: rgb(0, 0, 0);
+}
 @media (max-width: 500px) {
 .window-content {
   background: rgb(10,10,10);
