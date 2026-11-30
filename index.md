@@ -3,11 +3,8 @@ layout: window
 window_title: "Song of the Day"
 ---
  <style>
-  .hover-link {
-  color: #BA0D10 !important;
-}
 .hover-link:hover {
-  color: #CC0004 !important;
+  color: #c21116 !important;
 }
  </style>
  <div style="font-size: 1.5rem; width: 100%; text-align: center; font-family: Palatino;"><span id="date-display" style=" padding: 10px 0px"></span>:</div>
@@ -76,7 +73,7 @@ document.getElementById('date-display').textContent = formattedDate;
       <li>
         <h2 class="shrink-btn" ontouchstart="">
           <a 
-            class="hover-link" style="letter-spacing: -1px; font-family: var(--defont); font-weight: 300; text-decoration: underline white;" href="{{ post.url }}">
+            class="hover-link" style="color: #BA0D10 !important; letter-spacing: -1px; font-family: var(--defont); font-weight: 300; text-decoration: underline white;" href="{{ post.url }}">
             {{ post.date | date: "%B %d, %Y"}} - {{ post.title }}
           </a>
         </h2>
