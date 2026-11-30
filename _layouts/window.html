@@ -59,7 +59,7 @@ layout: default
       document.body.classList.add("no-scroll");
       
       // Notice your CSS comment says to use 'flex' when opening
-      windowEl.style.display = "flex"; 
+      windowEl.style.display = "flex";
     } else {
       closeWindow();
     }
@@ -69,7 +69,11 @@ layout: default
     document.getElementById("customWindow").style.display = "none";
     
     const overlayEl = document.getElementById("overlay");
-    if (overlayEl) overlayEl.style.display = "none";
+    if (overlayEl) {
+      setTimeout(() => {
+        overlayEl.style.display = "none";
+      }, 400);
+    }
 
     // Unlock body and restore exact scroll position
     document.body.classList.remove("no-scroll");
