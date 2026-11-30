@@ -86,14 +86,6 @@ flex: 1;
   z-index: 1000;
   overflow-y: auto; /* Enables scrolling when content exceeds viewport height */
   padding: 2rem 1rem; /* Prevents content from touching screen edges */
-   opacity: 1;
-  transform: scale(1);
-  transition: transform 0.4s ease, opacity 0.4s ease, background 0.4s ease;
-  @starting-style {
-    opacity: 0;
-    transform: scale(0.01);
-    background: rgb(0, 0, 0);
-  }
 }
 /*
 @media (max-width: 500px) {
@@ -142,6 +134,15 @@ flex: 1;
   max-height: 100vh !important;  /* Forces a vertical limit relative to the viewport height */
   overflow-y: auto !important;  /* Tells the box to scroll when content exceeds max-height */
   box-sizing: border-box; 
+
+     opacity: 1;
+  transform: scale(1);
+  transition: transform 0.4s ease, opacity 0.4s ease, background 0.4s ease;
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.01);
+    background: rgb(0, 0, 0);
+  }
 }
 @media (max-width: 500px) {
 .window-content {
