@@ -81,73 +81,54 @@ flex: 1;
   display: none; /* Change to 'flex' via JS when opening */
   position: fixed;
   overscroll-behavior: contain;
-  inset: 0; /* Shorthand for top: 0; right: 0; bottom: 0; left: 0; */
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1000;
-  overflow-y: auto; /* Enables scrolling when content exceeds viewport height */
-  padding: 2rem 1rem; /* Prevents content from touching screen edges */
-  transition: 
-    display 0.4s allow-discrete;
+  overflow-y: auto;
+  padding: 2rem 1rem;
 }
-}
-/*
+
 @media (max-width: 500px) {
-.window-overlay {
-  display: none; 
-  position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100%;
-  background-color: rgba(0,0,0,0.5);
-  z-index: 1000;
-  translateY: -25%;
-}
-*/
-  @media (max-width: 500px) {
   .window-overlay {
-  display: none; /* Change to 'flex' via JS when opening */
-  position: fixed;
-  inset: 0; /* Shorthand for top: 0; right: 0; bottom: 0; left: 0; */
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1000;
-  overflow-y: auto; /* Enables scrolling when content exceeds viewport height */
-  padding: 2rem 1rem; /* Prevents content from touching screen edges */
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 2rem 1rem;
+  }
 }
-}
-/*
+
 .window-content {
-  background: white;
-  margin: 15% auto;
-  padding: 20px;
-  width: 50%;
-  position: relative;
-}
-*/
-.window-content {
-  background: rgb(10,10,10);
+  background: rgb(10, 10, 10);
   color: white;
   border: 1px dotted rgb(40, 40, 40);
-  margin: 10vh auto;    /* Reduced top margin so it sits comfortably on small screens */
+  margin: 10vh auto;
   padding-top: 0px;
   padding-left: 20px;
   padding-right: 20px;
   width: 50%;
   position: relative;
 
-  /* The crucial constraint properties */
-  max-height: 100vh !important;  /* Forces a vertical limit relative to the viewport height */
-  overflow-y: auto !important;  /* Tells the box to scroll when content exceeds max-height */
+  max-height: 100vh !important;
+  overflow-y: auto !important;
   box-sizing: border-box; 
 
-     opacity: 1;
+  opacity: 1;
   transform: scale(1);
   transition: transform 0.4s ease, opacity 0.4s ease, background 0.4s ease;
-  @starting-style {
+}
+
+@starting-style {
+  .window-content {
     opacity: 0;
     transform: scale(0.01);
     background: rgb(0, 0, 0);
   }
 }
-.window-content .closing {
+
+.window-content.closing {
   opacity: 0;
   transform: scale(0.01);
   background: rgb(0, 0, 0);
