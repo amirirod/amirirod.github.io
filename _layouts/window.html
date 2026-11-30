@@ -50,19 +50,16 @@ let scrollPosition = 0;
 
 function openWindow() {
   const windowEl = document.getElementById("customWindow");
-  const isClosed = windowEl.style.display === "none" || windowEl.style.display === "";
-  const content = document.getElementById("customWindow");
+  const isActive = windowEl.classList.contains("active");
   
-  if (isClosed) {
+  if (!isActive) {
     // Save current scroll position and lock body
     scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
     document.body.style.top = `-${scrollPosition}px`;
     document.body.classList.add("no-scroll");
     
-    // Ensure closing class is removed if it was there before, then open
-    content.classList.remove("closing");
-    windowEl.classList.remove("closing");
-    windowEl.style.display = "flex";
+    // Trigger opening transition via class
+    windowEl.classList.add("active");
   } else {
     closeWindow();
   }
@@ -71,17 +68,10 @@ function openWindow() {
 function closeWindow() {
   const windowEl = document.getElementById("customWindow");
   
-  // 1. Trigger the closing animation by adding the class
-  content.classList.add("closing");
-  windowEl.classList.add("closing");
+  // Trigger closing transition by removing the active class
+  windowEl.classList.remove("active");
 
-  // 2. Wait for the 0.4s animation to finish before hiding the element
-  setTimeout(() => {
-    windowEl.style.display = "none";
-    content.classList.remove("closing");
-  }, 400);
-
-  // 3. Unlock body and restore exact scroll position
+  // Unlock body and restore exact scroll position immediately
   document.body.classList.remove("no-scroll");
   document.body.style.top = "";
   window.scrollTo(0, scrollPosition);
