@@ -98,9 +98,10 @@ function toggleTagList(tagId) {
   const butt = document.getElementById("butt")
   if (x.style.display === "none" || x.style.display === "") {
     x.style.display = "block";
-    butt.classList.add
+    butt.classList.add('doors')
   } else {
     x.style.display = "none";
+    butt.classList.remove('doors')
   }
 }
     window.addEventListener('DOMContentLoaded', () => {
