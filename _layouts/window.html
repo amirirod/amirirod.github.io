@@ -61,6 +61,7 @@ function openWindow() {
     
     // Ensure closing class is removed if it was there before, then open
     content.classList.remove("closing");
+    windowEl.classList.remove("closing");
     windowEl.style.display = "flex";
   } else {
     closeWindow();
@@ -72,6 +73,7 @@ function closeWindow() {
   
   // 1. Trigger the closing animation by adding the class
   content.classList.add("closing");
+  windowEl.classList.add("closing");
 
   // 2. Wait for the 0.4s animation to finish before hiding the element
   setTimeout(() => {
