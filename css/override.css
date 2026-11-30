@@ -5,9 +5,6 @@
   background-color: #c20019 !important; /* Highlight background color */
   color: #DDDDDD !important;            /* Highlighted text color */
 }
-.hover-link {
-  color: #E64640 !important;
-}
 .hover-link:hover {
   color: #BA0D10 !important;
 }
