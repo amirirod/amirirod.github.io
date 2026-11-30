@@ -2,6 +2,14 @@
 layout: window
 window_title: "Song of the Day"
 ---
+ <style>
+  .hover-link {
+  color: #D65650 !important;
+}
+.hover-link:hover {
+  color: #BA0D10 !important;
+}
+ </style>
  <div style="font-size: 1.5rem; width: 100%; text-align: center; font-family: Palatino;"><span id="date-display" style=" padding: 10px 0px"></span>:</div>
 
 <div>
