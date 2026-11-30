@@ -46,38 +46,39 @@ layout: default
 </script>
 -->
 <script>
-  let scrollPosition = 0;
+let scrollPosition = 0;
 
-  function openWindow() {
-    const windowEl = document.getElementById("customWindow");
-    const isClosed = windowEl.style.display === "none" || windowEl.style.display === "";
-
-    if (isClosed) {
-      // Save current scroll position and lock body
-      scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-      document.body.style.top = `-${scrollPosition}px`;
-      document.body.classList.add("no-scroll");
-      
-      // Notice your CSS comment says to use 'flex' when opening
-      windowEl.style.display = "flex";
-    } else {
-      closeWindow();
-    }
-  }
-
-  function closeWindow() {
-    document.getElementById("customWindow").style.display = "none";
+function openWindow() {
+  const windowEl = document.getElementById("customWindow");
+  const isClosed = windowEl.style.display === "none" || windowEl.style.display === "";
+  
+  if (isClosed) {
+    // Save current scroll position and lock body
+    scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+    document.body.style.top = `-${scrollPosition}px`;
+    document.body.classList.add("no-scroll");
     
-    const overlayEl = document.getElementById("overlay");
-    if (overlayEl) {
-      setTimeout(() => {
-        overlayEl.style.display = "none";
-      }, 400);
-    }
-
-    // Unlock body and restore exact scroll position
-    document.body.classList.remove("no-scroll");
-    document.body.style.top = "";
-    window.scrollTo(0, scrollPosition);
+    // Open the window
+    windowEl.style.display = "flex";
+  } else {
+    closeWindow();
   }
+}
+
+function closeWindow() {
+  const windowEl = document.getElementById("customWindow");
+  
+  // Optional: Add closing class to trigger scale down animation if desired
+  // windowEl.classList.add("closing");
+
+  setTimeout(() => {
+    windowEl.style.display = "none";
+    // windowEl.classList.remove("closing");
+  }, 400);
+
+  // Unlock body and restore exact scroll position
+  document.body.classList.remove("no-scroll");
+  document.body.style.top = "";
+  window.scrollTo(0, scrollPosition);
+}
 </script>
