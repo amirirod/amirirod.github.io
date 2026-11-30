@@ -4,7 +4,7 @@ window_title: "Song of the Day"
 ---
  <style>
   .hover-link {
-  color: #D65650 !important;
+  color: #00FF00 !important;
 }
 .hover-link:hover {
   color: #BA0D10 !important;
