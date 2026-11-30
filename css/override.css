@@ -5,6 +5,9 @@
   background-color: #c20019 !important; /* Highlight background color */
   color: #DDDDDD !important;            /* Highlighted text color */
 }
+.hover a:hover {
+  color: #BA0D10 !important;
+}
 hr {
   margin-top: 1px;
   margin-bottom: 20px;
