@@ -10,6 +10,7 @@
   }
 .hover-link:hover {
   color: #BA0d10 !important;
+  text-decoration: underline wavy white 2px;
 }
 hr {
   margin-top: 1px;
