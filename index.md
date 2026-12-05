@@ -4,12 +4,6 @@ window_title: "Song of the Day"
 ---
 <html data-darkreader-mode="static">
  <style>
-  .hover-link {
-   color: #D65650 !important;
-  }
-.hover-link:hover {
-  color: #BA0d10 !important;
-}
  </style>
  <div style="font-size: 1.5rem; width: 100%; text-align: center; font-family: Palatino;"><span id="date-display" style=" padding: 10px 0px"></span>:</div>
 <div>
