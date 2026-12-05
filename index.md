@@ -70,7 +70,7 @@ document.getElementById('date-display').textContent = formattedDate;
       <li>
         <h2 class="shrink-btn" ontouchstart="">
           <a 
-            class="hover-link" style="letter-spacing: -1px; font-family: var(--defont); font-weight: 300; text-decoration: underline white;" href="{{ post.url }}">
+            class="hover-link song-link" style="letter-spacing: -1px; font-family: var(--defont); font-weight: 300;" href="{{ post.url }}">
             {{ post.date | date: "%B %d, %Y"}} - {{ post.title }}
           </a>
         </h2>
