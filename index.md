@@ -5,7 +5,7 @@ window_title: "Song of the Day"
 <html data-darkreader-mode="static">
  <style>
   .hover-link {
-   color: #AA271F !important;
+   color: #C75E55 !important;
   }
 .hover-link:hover {
   color: #BA0d10 !important;
