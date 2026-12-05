@@ -8,6 +8,10 @@
 .hover-link {
    color: #D65650 !important;
   }
+.hover-link.song-link {
+  color: #D65650 !important;
+  text-decoration: underline solid white 1px;
+}
 .hover-link:hover {
   color: #DA0d10 !important;
   text-decoration: underline dotted white 2px;
