@@ -6,17 +6,26 @@
   color: #DDDDDD !important;            /* Highlighted text color */
 }
 .hover-link {
-   color: #D65650 !important;
-  }
+  color: #D65650 !important;
+  text-decoration: underline solid transparent 1px;
+  -webkit-text-stroke: 0px #320B0D !important;
+  paint-order: stroke fill;
+  transition: 
+    color 0.3s ease, 
+    text-decoration-color 0.3s ease, 
+    text-decoration-thickness 0.3s ease, 
+    -webkit-text-stroke 0.3s ease;
+}
+
 .hover-link.song-link {
   color: #D65650 !important;
   text-decoration: underline solid white 1px;
 }
+
 .hover-link:hover {
   color: #DA0d10 !important;
   text-decoration: underline dotted white 2px;
   -webkit-text-stroke: 2px #320B0D !important;
-  paint-order: stroke fill;
 }
 hr {
   margin-top: 1px;
