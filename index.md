@@ -2,6 +2,9 @@
 layout: window
 window_title: "Song of the Day"
 ---
+<head>
+  <meta name="darkreader-lock">
+</head>
  <style>
   .hover-link {
    color: #AA271F !important;
