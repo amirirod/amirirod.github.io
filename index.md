@@ -2,9 +2,6 @@
 layout: window
 window_title: "Song of the Day"
 ---
-<head>
-  <meta name="darkreader-lock">
-</head>
  <style>
   .hover-link {
    color: #AA271F !important;
@@ -147,5 +144,8 @@ document.addEventListener("DOMContentLoaded", function () {
     source.src = '/imgs/LoaderTQ-1.webm';
     video.load(); // Reload video with the new source
   }
+  const lock = document.createElement('meta');
+  lock.name = 'darkreader-lock';
+  document.head.appendChild(lock);
 </script>
 </div>
