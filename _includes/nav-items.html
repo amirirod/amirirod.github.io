@@ -127,12 +127,12 @@
 {%- assign unique_id = hyperpage.page_id | default: hyperpage.title | slugify -%}
 
 {%- if page.url == hyperpage.url -%}
-  <a class="nav-item shrink-btn" ontouchstart="" href="{{ relative_hyper_url }}" data-slug="{{ unique_id }}" style="font-family: var(--defont); font-weight: 500 !important; text-decoration: underline white; text-spacing: -1px; color: #Ba0d10 !important;" aria-current="page">
+  <a class="nav-item shrink-btn" ontouchstart="" href="{{ relative_hyper_url }}" data-slug="{{ unique_id }}" style="font-family: var(--defont); font-weight: 500 !important; text-decoration: underline white; letter-spacing: -1px; color: #Ba0d10 !important;" aria-current="page">
     {{ hyperpage.title | escape }}
     {% if has_new_post %}<span class="circle"> </span>{% endif %}
   </a>
 {%- else -%}
-  <a class="hover-link nav-item shrink-btn" ontouchstart="" href="{{ relative_hyper_url }}" data-slug="{{ unique_id }}" style="font-family: var(--defont); font-weight: 300; text-spacing: -1px; ">
+  <a class="hover-link nav-item shrink-btn" ontouchstart="" href="{{ relative_hyper_url }}" data-slug="{{ unique_id }}" style="font-family: var(--defont); font-weight: 300; letter-spacing: -1px; ">
     {{ hyperpage.title | escape }}
     {% if has_new_post %}<span class="circle"> </span>{% endif %}
   </a>
