@@ -15,7 +15,7 @@
 .hover-link:hover {
   color: #DA0d10 !important;
   text-decoration: underline dotted white 2px;
-  -webkit-text-stroke: 1px #111111;
+  -webkit-text-stroke: 2px #320B0D !important;
   paint-order: stroke fill;
 }
 hr {
