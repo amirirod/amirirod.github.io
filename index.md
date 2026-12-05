@@ -3,6 +3,9 @@ layout: window
 window_title: "Song of the Day"
 ---
  <style>
+  .hover-link {
+   color: #c20019 !important;
+  }
 .hover-link:hover {
   color: #BA0d10 !important;
 }
