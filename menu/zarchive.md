@@ -32,83 +32,87 @@ window_title: "Search"
 /* SHOW the dropdown menu when hovering over the container */
 .dropdown:hover .dropdown-content {
   display: block;
-  }
-  .tiggle {
-      padding: 6px 12px;
-      margin: 4px;
-      background: black !important;
-      border: 1px dotted grey !important;
-      color: rgb(170, 170, 170) !important;
-      cursor: pointer;
-      font-family: "Palatino";
-      font-weight: 300;
-      letter-spacing: -1px;
-      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
-    }
-    .dooble {
-      background: rgb(255,255,255) !important;
-      color: black !important;
-      border: 1px dotted #8A0D10 !important;
-      border-radius: 8px;
-      font-weight: bold;
-      transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
-      }
+}
+.tiggle {
+  padding: 6px 12px;
+  margin: 4px;
+  background: black !important;
+  border: 1px dotted grey !important;
+  color: rgb(170, 170, 170) !important;
+  cursor: pointer;
+  font-family: "Palatino";
+  font-weight: 300;
+  letter-spacing: -1px;
+  transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
+}
+.dooble {
+  background: rgb(255,255,255) !important;
+  color: black !important;
+  border: 1px dotted #8A0D10 !important;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
+}
+/* Smooth transition styles for the tag lists */
+.tag-list {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height 0.4s ease-out, opacity 0.3s ease-out, visibility 0.3s ease-out;
+  font-size: 0.9rem;
+  font-weight: 300;
+  list-style-type: none;
+  padding-left: 0;
+  color: white !important;
+  letter-spacing: -1px;
+}
+.tag-list.open {
+  max-height: 1000px; /* Increase this value if you have extremely long lists of posts */
+  opacity: 1;
+  visibility: visible;
+  transition: max-height 0.5s ease-in, opacity 0.4s ease-in, visibility 0.4s ease-in;
+}
 </style>
 
 {% for tag in site.tags %}
   <!-- Use the tag name to create a unique ID for JavaScript to target -->
   <h3>
-   <button class="tiggle" style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}', this)">
-  {{ tag[0] }}
-</button>
+    <button class="tiggle" style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}', this)">
+      {{ tag[0] }}
+    </button>
   </h3>
   
-  
-  <!-- The list starts hidden by default using display:none -->
- <!--
-  <ul id="{{ tag[0] | slugify }}" style="display: none; font-size: 0.9rem; font-weight: 300; font-family: Palatino">
+  <ul id="{{ tag[0] | slugify }}" class="tag-list">
+    {% assign current_month = "" %}
     {% for post in tag[1] %}
-      <li>
-        <a href="{{ post.url }}">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
+      {% assign post_month = post.date | date: "%B %Y" %}
+      {% if post_month != current_month %}
+        {% assign current_month = post_month %}
+        <li style="font-weight: bold; font-family: Palatino; margin-top: 10px; margin-bottom: 5px;">{{ current_month }}</li>
+      {% endif %}
+      <li style="padding-left: 15px;">
+        <div class="shrink-btn" ontouchstart="">
+          <a href="{{ post.url }}" class="hover-link song-link shrink-btn" ontouchstart="" style="letter-spacing: -1px; font-weight: 300;">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
+        </div>
       </li>
     {% endfor %}
   </ul>
-  -->
-  <ul id="{{ tag[0] | slugify }}" style="display: none; font-size: 0.9rem; font-weight: 300; ; list-style-type: none; padding-left: 0; color: white !important; letter-spacing: -1px">
-  {% assign current_month = "" %}
-  
-  {% for post in tag[1] %}
-    {% assign post_month = post.date | date: "%B %Y" %}
-    {% if post_month != current_month %}
-      {% assign current_month = post_month %}
-      <li style="font-weight: bold; font-family: Palatino; margin-top: 10px; margin-bottom: 5px;">{{ current_month }}</li>
-    {% endif %}
-    <li style="padding-left: 15px;">
-    <div class="shrink-btn" ontouchstart="">
-      <a href="{{ post.url }}" class="hover-link song-link shrink-btn" ontouchstart="" style="letter-spacing: -1px; font-weight: 300;">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
-      </div>
-    </li>
-  {% endfor %}
-</ul>
   <hr>
 {% endfor %}
+
 <script>
 function toggleTagList(tagId, btn) {
   var x = document.getElementById(tagId);
-  if (x.style.display === "none" || x.style.display === "") {
-    x.style.display = "block";
-    btn.classList.add('dooble');
-  } else {
-    x.style.display = "none";
-    btn.classList.remove('dooble');
-  }
+  x.classList.toggle('open');
+  btn.classList.toggle('dooble');
 }
-    window.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('open') === 'true') {
-      openWindow();
-    }
-  });
+
+window.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('open') === 'true') {
+    openWindow();
+  }
+});
 </script>
 </html>
-
