@@ -6,29 +6,57 @@
   color: #DDDDDD !important;            /* Highlighted text color */
 }
 .hover-link {
+  position: relative;
+  display: inline-block;
   color: #D65650 !important;
-  text-decoration: underline solid transparent 1px;
+  text-decoration: none;
   -webkit-text-stroke: 0px transparent !important;
   paint-order: stroke fill;
-    transform: scale(1.0);
-  transition: 
-    color 0.2s ease, 
-    text-decoration-color 0.2s ease, 
-    text-decoration-thickness 0.2s ease, 
-    -webkit-text-stroke 0.2s ease,
-    transform 0.2s ease;
+  transform: scale(1.0);
+  transition: color 0.3s ease-in-out, -webkit-text-stroke 0.3s ease-in-out , transform 0.3s ease-in-out;
 }
 
-.hover-link.song-link {
-  color: #D65650 !important;
-  text-decoration: underline solid white 1px;
+/* Dotted underline setup (slides in from the right on hover) */
+.hover-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  border-bottom: 2px dotted white;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease-in-out;
 }
 
+/* Solid underline setup for .song-link (slides out to the left on hover) */
+.hover-link.song-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  border-bottom: 1px solid white;
+  transform: scaleX(1);
+  transform-origin: left; /* Anchors the slide-out to the left side */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Hover states */
 .hover-link:hover {
   color: #DA0d10 !important;
-  text-decoration: underline dotted white 2px;
   -webkit-text-stroke: 2px #320B0D !important;
-  transform: scale(1.05)
+  transform: scale(1.05);
+}
+
+/* Triggers the dotted line to slide in */
+.hover-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Triggers the solid line on .song-link to slide out */
+.hover-link.song-link:hover::before {
+  transform: scaleX(0);
 }
 hr {
   margin-top: 1px;
