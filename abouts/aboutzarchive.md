@@ -206,7 +206,7 @@ window_text: "This text loads directly inside the window overlay."
               {% assign unique_post_marks = post_marks | uniq %}
               <li class="post-entry" data-marks="{{ unique_post_marks | join: ',' }}">
                 <article ontouchstart="" class="shrink-btn post-item">
-                  <a style="color: #BB0000; letter-spacing: -1px; font-weight: 300; text-decoration: underline white;" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                  <a class="hover-link song-link" style="letter-spacing: -1px; font-weight: 300;" href="{{ post.url | relative_url }}">{{ post.title }}</a>
                 </article>
               </li>
             {% endfor %}
