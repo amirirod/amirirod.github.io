@@ -59,7 +59,7 @@ window_title: "Search"
   opacity: 0;
   overflow: hidden;
   visibility: hidden;
-  transition: max-height 0.4s ease-out, opacity 0.3s ease-out, visibility 0.3s ease-out;
+  transition: max-height 0.4s ease, opacity 0.4s ease, visibility 0.4s ease;
   font-size: 0.9rem;
   font-weight: 300;
   list-style-type: none;
@@ -71,7 +71,7 @@ window_title: "Search"
   max-height: 1000px; /* Increase this value if you have extremely long lists of posts */
   opacity: 1;
   visibility: visible;
-  transition: max-height 0.5s ease-in, opacity 0.4s ease-in, visibility 0.4s ease-in;
+  transition: max-height 0.4s ease, opacity 0.4s ease, visibility 0.4s ease;
 }
 </style>
 
