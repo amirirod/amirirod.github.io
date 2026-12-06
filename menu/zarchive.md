@@ -33,7 +33,7 @@ window_title: "Search"
 .dropdown:hover .dropdown-content {
   display: block;
   }
-  .mark-toggle {
+  .tiggle {
       padding: 6px 12px;
       margin: 4px;
       background: black !important;
@@ -45,7 +45,7 @@ window_title: "Search"
       letter-spacing: -1px;
       transition: border-radius 0.4s ease, background 0.4s ease, color 0.4s ease, border 0.4s ease;
     }
-    .doors {
+    .dooble {
       background: rgb(255,255,255) !important;
       color: black !important;
       border: 1px dotted #8A0D10 !important;
@@ -58,7 +58,7 @@ window_title: "Search"
 {% for tag in site.tags %}
   <!-- Use the tag name to create a unique ID for JavaScript to target -->
   <h3>
-    <button class="mark-toggle" id="butt" style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}')">
+    <button class="tiggle" id="butt" style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}')">
       {{ tag[0] }}
     </button>
   </h3>
@@ -98,10 +98,10 @@ function toggleTagList(tagId) {
   const butt = document.getElementById("butt")
   if (x.style.display === "none" || x.style.display === "") {
     x.style.display = "block";
-    butt.classList.add('doors')
+    butt.classList.add('dooble')
   } else {
     x.style.display = "none";
-    butt.classList.remove('doors')
+    butt.classList.remove('dooble')
   }
 }
     window.addEventListener('DOMContentLoaded', () => {
