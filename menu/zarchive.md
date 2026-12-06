@@ -85,7 +85,7 @@ window_title: "Search"
     {% endif %}
     <li style="padding-left: 15px;">
     <div class="shrink-btn" ontouchstart="">
-      <a href="{{ post.url }}" class="hover-link shrink-btn" ontouchstart="" style="color: #BB0000; letter-spacing: -1px; font-weight: 300; text-decoration: underline white !important">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
+      <a href="{{ post.url }}" class="hover-link song-link shrink-btn" ontouchstart="" style="letter-spacing: -1px; font-weight: 300;">{{ post.date | date: "%B %d, %Y"}} - {{ post.title }}</a>
       </div>
     </li>
   {% endfor %}
