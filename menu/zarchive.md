@@ -58,9 +58,9 @@ window_title: "Search"
 {% for tag in site.tags %}
   <!-- Use the tag name to create a unique ID for JavaScript to target -->
   <h3>
-    <button class="tiggle" id="butt" style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}')">
-      {{ tag[0] }}
-    </button>
+   <button class="tiggle" style="width: 100%; font-size: 1.2rem; font-weight: 300; font-family: Palatino" onclick="toggleTagList('{{ tag[0] | slugify }}', this)">
+  {{ tag[0] }}
+</button>
   </h3>
   
   
@@ -93,15 +93,14 @@ window_title: "Search"
   <hr>
 {% endfor %}
 <script>
-function toggleTagList(tagId) {
+function toggleTagList(tagId, btn) {
   var x = document.getElementById(tagId);
-  const butt = document.getElementById("butt")
   if (x.style.display === "none" || x.style.display === "") {
     x.style.display = "block";
-    butt.classList.add('dooble')
+    btn.classList.add('dooble');
   } else {
     x.style.display = "none";
-    butt.classList.remove('dooble')
+    btn.classList.remove('dooble');
   }
 }
     window.addEventListener('DOMContentLoaded', () => {
