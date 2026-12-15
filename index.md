@@ -64,7 +64,7 @@ document.getElementById('date-display').textContent = formattedDate;
            -->
 
 
-<ul>
+<ul style="list-style-type: none; margin-top: 15px">
   {% for post in site.posts %}
     {% if post.tags contains 'songs' %}
       <li>
