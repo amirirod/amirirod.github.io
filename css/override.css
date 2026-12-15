@@ -10,7 +10,7 @@
   display: inline-block;
   color: #D65650 !important;
   text-decoration: none;
-  -webkit-text-stroke: 0px transparent !important;
+  -webkit-text-stroke: 1px transparent !important;
   paint-order: stroke fill;
   transform: scale(1.0);
   transition: color 0.3s ease-in-out, -webkit-text-stroke 0.3s ease-in-out , transform 0.3s ease-in-out;
@@ -47,6 +47,7 @@
   color: #DA0d10 !important;
   -webkit-text-stroke: 2px #320B0D !important;
   transform: scale(1.05);
+  text-decoration: none;
 }
 
 /* Triggers the dotted line to slide in */
