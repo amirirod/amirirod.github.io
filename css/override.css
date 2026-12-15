@@ -259,24 +259,30 @@ flex: 1;
   display: block;
   */
 .dropdown-content {
-  /* 1. KEEPS YOUR LAYOUT PERFECTLY FORMED BUT SHRUNK TO ZERO */
   display: block; 
   position: absolute;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
   z-index: 1;
   
-  /* 2. FORCE ELEMENTS TO HIDE WITHOUT DESTROYING STRUCTURAL WIDTH */
+  /* 1. HIDE ALL VISUALS & INTERACTIONS WITHOUT OPACITY */
   max-height: 0;
   overflow: hidden;
-  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 0;
+  border: none;
+  box-shadow: none;
   transform: translateY(-10px);
   
-  /* 3. TRANSITION ALL VALUES SMOOTHLY ON BOTH OPEN AND CLOSE */
-  transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease;
+  /* 2. TRANSITION SMOOTHLY (Delayed visibility on close so animation finishes first) */
+  transition: 
+    max-height 0.4s ease, 
+    transform 0.4s ease, 
+    box-shadow 0.4s ease,
+    visibility 0s linear 0.4s;
 }
 
 .dropdown-content a {
- background: 
+  background: 
     linear-gradient(to right, transparent 70%, black 100%),
     linear-gradient(to left, transparent 70%, black 100%),
     url('/imgs/Back.png') repeat-x left center / 25% 100% black !important;
@@ -289,17 +295,23 @@ flex: 1;
 }
 
 .dropdown-content a:hover {
-    background: url('/imgs/Back1.png') repeat-x left center / 25% 100% black !important;
+  background: url('/imgs/Back1.png') repeat-x left center / 25% 100% black !important;
 }
 
-/* 4. ANIMATION STATES WHEN ACTIVE */
+/* 3. ACTIVE STATE */
 .dropdown.active .dropdown-content {
-  opacity: 1 !important;
-  transform: translateY(0) translateX(-100) !important;
- 
+  visibility: visible;
+  pointer-events: auto;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  transform: translateY(-10px) translateX(0px) !important;
+  max-height: 500px !important;
   
-  /* Set this to a height larger than your menu content will ever be */
-  max-height: 500px !important; 
+  /* Reveal visibility immediately on open */
+  transition: 
+    max-height 0.4s ease, 
+    transform 0.4s ease, 
+    box-shadow 0.4s ease,
+    visibility 0s linear 0s;
 }
 
 .sticky-texts {
